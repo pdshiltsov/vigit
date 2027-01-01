@@ -1,5 +1,5 @@
 # vigit - Minimal TUI application for working with Git directly from the terminal.
-# Copyright (C) 2026 vigit Pavel Shiltsov
+# Copyright (C) 2027 vigit Pavel Shiltsov
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by

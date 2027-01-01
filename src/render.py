@@ -1,5 +1,5 @@
 # vigit - Minimal TUI application for working with Git directly from the terminal.
-# Copyright (C) 2026 vigit Pavel Shiltsov
+# Copyright (C) 2027 vigit Pavel Shiltsov
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -56,11 +56,12 @@ def commit_render(commit: Commit) -> str:
     readable_time = ts.strftime("%Y-%m-%d %H:%M")
 
     return f"{commit.short_hash} | {readable_time} | {commit.committer_name}"    
+
 def draw_status_bar(stdscr, dis: int, state: dict) -> None:
     h, w = stdscr.getmaxyx()
 
     status = state.status
-    status_bar = f" (q: exit, j/k: navigate, enter: details, p: see parents) pos: {dis} --{status}--"
+    status_bar = f" (q: exit, j/k: navigate, enter: details, p: see parents, h: for help) pos: {dis} --{status}--"
   
     stdscr.attron(curses.color_pair(STATUS_PAIR))
     stdscr.addstr(h - 2, 0, status_bar[:w].ljust(w))

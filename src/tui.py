@@ -1,5 +1,5 @@
 # vigit - Minimal TUI application for working with Git directly from the terminal.
-# Copyright (C) 2026 vigit Pavel Shiltsov
+# Copyright (C) 2027 vigit Pavel Shiltsov
 #
 # This program is free software: you can redistribute it and/or modify
 # it under the terms of the GNU General Public License as published by
@@ -76,7 +76,7 @@ def no_git(stdscr, err: str) -> None:
       > {err}
         (press any key to exit)
 
-vigit Copyright (C) 2026
+vigit Copyright (C) 2027
 see `vigit --license` for more details.
     
     """
