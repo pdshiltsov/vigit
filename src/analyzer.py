@@ -15,6 +15,7 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import re
+import subprocess
 
 from dataclasses import dataclass
 from enum import Enum
@@ -373,8 +374,15 @@ def analyze_repo(files: list[str], rules) -> list:
 
     
     for _file in fs_ls:
-        result = analyze_file(_file, rules)
-
+        if is_tracked(_file):
+            result = analyze_file(_file, rules)
+        else:
+            report["ls"].append({
+                "file": _file,
+                "mark": "UNTRACKED",
+                "description": "File isn't tracked by Git"
+            })
+        
         if result:
             report["ls"].extend(result)
 

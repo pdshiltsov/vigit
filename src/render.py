@@ -179,7 +179,7 @@ def license_render(stdscr, text: str, pos: int) -> int:
 
 def _one_stage_analyze(data: list) -> str:
     if len(data) == 0:
-        return "\tNo issues found!"
+        return f"\tNo issues found!"
     
     result = "" # "Issues:\n"
 
