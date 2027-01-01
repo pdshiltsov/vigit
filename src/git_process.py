@@ -15,6 +15,8 @@
 # along with this program. If not, see <https://www.gnu.org/licenses/>.
 
 import subprocess
+
+from pathlib import Path
 from dataclasses import dataclass, field
 
 
@@ -149,6 +151,20 @@ def get_file_diff(commit: Commit, _file: str) -> str:
     )
     return process.stdout
 
+def get_directory_files(root: Path) -> list[str]:
+    files = []
+
+    for path in root.rglob("*"):
+        if path.is_file():
+            if ".git" in path.parts:
+                continue
+
+            file = str(path.relative_to(root))
+            
+            files.append(file)
+
+    return files
+
 def get_files() -> list[str]:
     process = subprocess.run(
         ["git", "ls-files"],
@@ -157,7 +173,12 @@ def get_files() -> list[str]:
         encoding="utf-8"
     )
 
-    return process.stdout.splitlines()
+    _git_ls =  process.stdout.splitlines()
+    _fs_ls = get_directory_files(Path.cwd())
+
+    return {"git": _git_ls, "ls": _fs_ls}
+    
+    
 
 if __name__ == "__main__":
     commits = get_commits()

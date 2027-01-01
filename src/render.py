@@ -177,20 +177,29 @@ def license_render(stdscr, text: str, pos: int) -> int:
 
     return pos_limit
 
-def render_file_analyze(data: list) -> str:
+def _one_stage_analyze(data: list) -> str:
     if len(data) == 0:
-        return "No issues found!"
+        return "\tNo issues found!"
     
-    result = "Issues:\n"
+    result = "" # "Issues:\n"
 
     for element in data:
-        result += f"{element['file']} | {element['mark']} | {element['description']}\n"
+        result += f"\t{element['file']} | {element['mark']} | {element['description']}\n"
 
     return result
 
 
+def render_file_analyze(data: list) -> str:
+    git_ls = data["git"]
+    fs_ls = data["ls"]
+
+    r1 = "GIT ISSUES:\n" + _one_stage_analyze(git_ls)
+    r2 = "FILESYS ISSUES:\n" + _one_stage_analyze(fs_ls)
+
+    return r1 + "\n" + r2
+
 docs = """
-                       vigit Copyright (C) 2026 
+                       vigit Copyright (C) 2027
     This program comes with ABSOLUTELY NO WARRANTY; for details type
     `vigit --license`. This is free software, and you are welcome
     to redistribute it under certain conditions; type `vigit --license`

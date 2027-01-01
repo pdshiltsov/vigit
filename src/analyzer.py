@@ -332,6 +332,15 @@ RISK_RULES = (
     ),
 )
 
+def is_tracked(path: str) -> bool:
+    result = subprocess.run(
+        ["git", "ls-files", "--error-unmatch", "--", path],
+        capture_output=True,
+        text=True,
+    )
+
+    return result.returncode == 0
+
 def analyze_file(path: str, rules) -> list[dict[str, Any]]:
     matches = []
 
@@ -348,13 +357,26 @@ def analyze_file(path: str, rules) -> list[dict[str, Any]]:
 
 
 def analyze_repo(files: list[str], rules) -> list:
-    report = []
+    report = {}
 
-    for _file in files:
+    report["git"] = []
+    report["ls"] = []
+    
+    git_ls = files["git"]
+    fs_ls = files["ls"]
+    
+    for _file in git_ls:
         result = analyze_file(_file, rules)
 
         if result:
-            report.extend(result)
+            report["git"].extend(result)
+
+    
+    for _file in fs_ls:
+        result = analyze_file(_file, rules)
+
+        if result:
+            report["ls"].extend(result)
 
     return report
 
