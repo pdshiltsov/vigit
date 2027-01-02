@@ -23,6 +23,7 @@ from src.render import render_file_analyze
 from src.render import docs
 from src.config import *
 from src.fsm import LSI, FSM
+from src.core import cursor_move
 import curses
 
 
@@ -51,14 +52,7 @@ def license(stdscr, text: str) -> None:
         key = stdscr.getch()
         
         if key == ord("q"): break
-        elif key == ord("j"):
-            if cursor + 1 < limit:
-                cursor += 1
-                    
-        elif key == ord("k"):
-            if cursor > 0:
-                cursor -= 1
-                    
+        cursor = cursor_move(cursor, limit + 1, key)            
 
 def no_git(stdscr, err: str) -> None:
     curses.curs_set(0)
@@ -123,6 +117,12 @@ def main(stdscr) -> None:
             fsm.change_state("normal")
             continue
 
+        fsm.state.info["cursor"] = cursor_move(
+            fsm.state.info["cursor"],
+            pos_limit,
+            key
+        )
+
         match fsm.state.status:
             case "base":
                 if key == ord("q"):
@@ -130,15 +130,7 @@ def main(stdscr) -> None:
                         break
                     else:
                         fsm.change_state("normal")
-
-                elif key == ord("j"):
-                    if fsm.state.info["cursor"] + 1 < pos_limit:
-                        fsm.state.info["cursor"] += 1
-
-                elif key == ord("k"):
-                    if fsm.state.info["cursor"] - 1 >= 0:
-                        fsm.state.info["cursor"] -= 1
-
+                        
                 elif key in (curses.KEY_ENTER, 10, 13):
                     tmp_info, tmp_cursor = fsm.state.info["info"], fsm.state.info["cursor"]
                     if not (len(tmp_info) == 0 and fsm.pos == "parents"):
@@ -164,14 +156,6 @@ def main(stdscr) -> None:
                     fsm.state.info["info"] = None
                     fsm.state.info["cursor"] = 0
                     fsm.state.previous()
-
-                elif key == ord("j"):
-                    if fsm.state.info["cursor"] < pos_limit:
-                        fsm.state.info["cursor"] += 1
-
-                elif key == ord("k"):
-                    if fsm.state.info["cursor"] - 1 >= 0:
-                        fsm.state.info["cursor"] -= 1
 
                 elif key == ord("p") and fsm.pos == "normal": # to avoid multiple parents opening
                     tmp = fsm.state.info["info"].parents

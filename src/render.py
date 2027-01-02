@@ -19,7 +19,7 @@ from src.git_process import Commit
 from src.config import *
 from datetime import datetime 
 
-
+    
 def get_text(commit: Commit) -> str:
     def format_person(name: str, email: str, ts: int) -> str:
         date = datetime.fromtimestamp(ts).strftime("%Y-%m-%d %H:%M:%S")
